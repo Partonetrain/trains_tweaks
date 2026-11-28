@@ -50,7 +50,8 @@ public class NpcFeatureConfig {
                 .comment("This cannot be used to increase the levels at which enchanted books are sold")
                 .defineInRange("Enchanted Book Level Limit", 0, 0, 255);
 
-        builder.comment("The following options can be used to configure the reputation mechanic with villagers")
+        builder.push("Gossip")
+                .comment("The following options can be used to configure the reputation mechanic with villagers")
                 .comment("These options use this format: value (amount gained), weight (multiplier in price calculation), maximum, decay per in-game day, decay per transfer (share penalty)")
                 .comment("The default values are identical to vanilla. All values besides weight should be positive")
                 .comment("See https://minecraft.wiki/w/Villager#Gossiping for more information on how gossip and reputation works");
@@ -70,5 +71,6 @@ public class NpcFeatureConfig {
 
         TRADING = builder.comment("The values used by trade gossip from trading with a villager")
                 .define("Trading Gossip","2, 1, 25, 2, 20");
+        builder.pop();
     }
 }

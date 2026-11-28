@@ -1,5 +1,6 @@
 package info.partonetrain.trains_tweaks.feature.horse;
 
+import net.minecraft.tags.ItemTags;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class HorseFeatureConfig {
@@ -12,6 +13,9 @@ public class HorseFeatureConfig {
     public static ModConfigSpec.DoubleValue SPEED_BUFF;
     public static ModConfigSpec.DoubleValue JUMP_BUFF;
     public static ModConfigSpec.IntValue LLAMA_STRENGTH_BUFF;
+    public static ModConfigSpec.IntValue MAX_TEMPER;
+    public static ModConfigSpec.IntValue MAX_LLAMA_TEMPER;
+    public static ModConfigSpec.BooleanValue TEMPT_ITEMS_CAUSES_BREEDING;
 
     static {
         builder = new ModConfigSpec.Builder();
@@ -46,6 +50,20 @@ public class HorseFeatureConfig {
         LLAMA_STRENGTH_BUFF = builder.comment("Newly-spawned llamas (including offspring) with a strength value lower than this will have their strength upped to this minimum")
                 .comment("Set to 0 to disable")
                 .defineInRange("Llama Strength Minimum", 0, 0, 5);
+
+        MAX_TEMPER = builder.comment("Max Temper of Horses, determines how easily they can be tamed. Higher values make horses more time consuming to tame on average")
+                .comment("Leave as default for vanilla value")
+                .defineInRange("Max Horse Temper", 100, 1, 999);
+
+        MAX_LLAMA_TEMPER = builder.comment("Max Temper of Llamas, determines how easily they can be tamed")
+                .comment("Leave as default for vanilla value")
+                .defineInRange("Max Llama Temper", 30, 1, 999);
+
+        TEMPT_ITEMS_CAUSES_BREEDING = builder.comment("If true, any item in both of the vanilla tags " + ItemTags.HORSE_FOOD.location() + " and " + ItemTags.HORSE_TEMPT_ITEMS.location() + " will act like Golden Apples for tamed horses, activating Love Mode" )
+                .comment("Similarly, any item in both tags " + ItemTags.LLAMA_FOOD.location() + " and " + ItemTags.LLAMA_TEMPT_ITEMS.location() + " will act like Hay Bales for tamed llamas")
+                .comment("Vanilla behavior is for this tag to only cause these mobs to follow you")
+                .comment("Due to hardcoded limitations, for horses, Golden Carrots and Enchanted Golden Apples will not remove their functionality when removed from this tag")
+                .define("Tempt Items Tags Causes Breeding", true);
 
     }
 }

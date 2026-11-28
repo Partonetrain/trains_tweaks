@@ -44,11 +44,7 @@ public final class Constants {
 	//Jumpy
 	public static final TagKey<EntityType<?>> JUMPS_WHILE_MOVING_TAG = TagKey.create(Registries.ENTITY_TYPE, getResourceLocation( "jumps_while_moving"));
 	public static final TagKey<EntityType<?>> JUMPS_RANDOMLY_TAG = TagKey.create(Registries.ENTITY_TYPE, getResourceLocation( "jumps_randomly"));
-	//Kritz
-	public static final ResourceLocation MELEE_CRIT_ATTRIBUTE_ID = getResourceLocation("melee_crit_chance");
-	public static final ResourceLocation RANGED_CRIT_ATTRIBUTE_ID = getResourceLocation("ranged_crit_chance");
-	public static final ResourceLocation MELEE_CRIT_EFFECT_ID = getResourceLocation("melee_fury");
-	public static final ResourceLocation RANGED_CRIT_EFFECT_ID = getResourceLocation("ranged_fury");
+	//K-something
 	//Loot
 	public static final ResourceLocation ENCHANT_TREASURE = getResourceLocation( "enchant_treasure");
 	public static final ResourceLocation ENCHANT_CURSE = getResourceLocation( "enchant_curse");

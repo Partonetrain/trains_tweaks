@@ -1,11 +1,16 @@
 package info.partonetrain.trains_tweaks.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import info.partonetrain.trains_tweaks.AllFeatures;
 import info.partonetrain.trains_tweaks.feature.horse.HorseFeature;
 import info.partonetrain.trains_tweaks.feature.horse.HorseFeatureConfig;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -44,5 +49,21 @@ public class Horse_AbstractHorseMixin {
             return Math.max(original, average);
         }
         return original;
+    }
+
+    @ModifyReturnValue(method = "getMaxTemper", at = @At("RETURN"))
+    private static int trains_tweaks$getMaxTemper(int original) {
+        if (!AllFeatures.HORSE_FEATURE.isIncompatibleLoaded() && HorseFeature.enabled && HorseFeatureConfig.MAX_TEMPER.getAsInt() != HorseFeatureConfig.MAX_TEMPER.getDefault()) {
+            return HorseFeatureConfig.MAX_TEMPER.getAsInt();
+        }
+        return original;
+    }
+
+    @WrapOperation(method = "handleEating", at= @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z", ordinal = 5))
+    private static boolean trains_tweaks$handleEating(ItemStack instance, Item item, Operation<Boolean> original) {
+        if(!AllFeatures.HORSE_FEATURE.isIncompatibleLoaded() && HorseFeature.enabled && HorseFeatureConfig.TEMPT_ITEMS_CAUSES_BREEDING.getAsBoolean()) {
+            return instance.is(ItemTags.HORSE_TEMPT_ITEMS);
+        }
+        return original.call(instance, item);
     }
 }

@@ -11,6 +11,46 @@
           "functions": [
             {
               "function": "trains_tweaks:enchant_max"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": "Enchant Max, No Options"
+            },
+            {
+              "function": "minecraft:set_lore",
+              "lore": [
+                "One random max-level, non-treasure, non-curse enchantment"
+              ],
+              "mode": "append"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "book",
+          "functions": [
+            {
+              "function": "trains_tweaks:enchant_max",
+              "options": [
+                "minecraft:protection",
+                "minecraft:sharpness"
+              ]
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": "Enchant Max, With Options"
+            },
+            {
+              "function": "minecraft:set_lore",
+              "lore": [
+                "One random enchantment out of the available options"
+              ],
+              "mode": "append"
             }
           ]
         }

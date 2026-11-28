@@ -73,6 +73,7 @@
             {
               "function": "minecraft:set_lore",
               "lore": [
+                "check_compatible: false can result in normally-impossible combinations",
                 "sort is irrelevant if check_compatible is false"
               ],
               "mode": "append"
