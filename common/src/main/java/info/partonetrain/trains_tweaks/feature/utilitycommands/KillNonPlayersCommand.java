@@ -1,5 +1,6 @@
 package info.partonetrain.trains_tweaks.feature.utilitycommands;
 
+import com.google.common.collect.Lists;
 import com.mojang.brigadier.CommandDispatcher;
 import info.partonetrain.trains_tweaks.Constants;
 import net.minecraft.commands.CommandSourceStack;
@@ -7,6 +8,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+
+import java.util.List;
 
 public class KillNonPlayersCommand {
 
@@ -20,11 +23,12 @@ public class KillNonPlayersCommand {
 
     private static int killNonPlayers(CommandSourceStack source) {
         try {
-            Iterable<Entity> targets = source.getLevel().getAllEntities();
+            //copy first: removing an entity modifies the map behind getAllEntities(), which breaks iterating over it
+            List<Entity> targets = Lists.newArrayList(source.getLevel().getAllEntities());
 
             int count = 0;
             for (Entity e : targets) {
-                if (e != null && ! (e instanceof Player))
+                if (!e.isRemoved() && ! (e instanceof Player))
                 {
                     //Constants.LOG.info("killing " + e.getType().getDescription().getString() + " (" + e.getStringUUID() + ")");
                     //Constants.LOG.info(count + " ");
