@@ -7,6 +7,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
@@ -39,6 +40,12 @@ public class KillNonPlayersCommand {
                         e.remove(Entity.RemovalReason.DISCARDED);
                     }
                     count++;
+                }
+            }
+            //removing some entities drops items (ex: chest minecarts), so discard those too
+            for (Entity e : Lists.newArrayList(source.getLevel().getAllEntities())) {
+                if (e instanceof ItemEntity) {
+                    e.discard();
                 }
             }
             int finalCount = count;
